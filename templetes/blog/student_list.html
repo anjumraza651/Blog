@@ -1,0 +1,179 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        tr:hover {
+            background: #eff6ff;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 9px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .more-info {
+            display: none;
+            background: #f8fafc;
+            padding: 15px;
+            line-height: 1.8;
+        }
+
+        .more-info p {
+            color: #334155;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 600px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Management System</h1>
+
+    <p class="subtitle">All Registered Students</p>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Action</th>
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.department }}</td>
+
+            <td>
+                <button class="btn"
+                    onclick="toggleDetails('details{{ student.id }}', this)">
+                    See More
+                </button>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="4">
+                <div class="more-info" id="details{{ student.id }}">
+
+                    <p><strong>University:</strong> {{ student.university }}</p>
+                    <p><strong>Age:</strong> {{ student.age }}</p>
+                    <p><strong>Roll No:</strong> {{ student.roll_no }}</p>
+                    <p><strong>Address:</strong> {{ student.address }}</p>
+                    <p><strong>Gender:</strong> {{ student.gender }}</p>
+                    <p><strong>Blood Group:</strong> {{ student.blood_group }}</p>
+                    <p><strong>Religion:</strong> {{ student.religion }}</p>
+                    <p><strong>Academic Year:</strong> {{ student.academic_year }}</p>
+                    <p><strong>Bio:</strong> {{ student.bio }}</p>
+                    <p><strong>Hobbies:</strong> {{ student.hobbies|join:", " }}</p>
+
+                </div>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<script>
+    function toggleDetails(id, button) {
+
+        let details = document.getElementById(id);
+
+        if (details.style.display === "block") {
+
+            details.style.display = "none";
+            button.innerText = "See More";
+
+        } else {
+
+            details.style.display = "block";
+            button.innerText = "See Less";
+
+        }
+    }
+</script>
+
+</body>
+</html>
+```

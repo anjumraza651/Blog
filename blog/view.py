@@ -2,6 +2,8 @@ from django.http import HttpResponse, request
 from django.contrib.auth.models import User
 from django.shortcuts import render, redirect
 
+
+
 def student(request):
     student_info = {
         'name': 'Anjum Raza',
@@ -48,8 +50,100 @@ def success (request):
 def about (request):
          return render(request, 'blog/about.html')
 
- 
- 
+student_info = [
+    {
+        'name': 'Anjum Raza',
+            'id': 1,
+            'university': 'Karakoram International University',
+            'department': 'BS software Engineering',
+            'age': 22,
+            'roll_no': '11232', 
+            'hobbies': ['Reading', 'Coding', 'Traveling'], 
+            'address': '123 Main Street, City, Country',
+            'bio': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ',
+            'gender': 'Male',
+            'blood_group': 'AB+',
+            'religion': 'Islam',
+            'academic_year': '2023'
+    },
+    {
+        'name': 'Ali zain',
+            'id': 2,
+            'university': 'Karakoram International University',
+            'department': 'BS Artificial Intelligence',
+            'age': 20,
+            'roll_no': '12345', 
+            'hobbies': ['Reading', 'Coding', 'Traveling'], 
+            'address': '123 Main Street, City, Country',
+            'bio': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ',
+            'gender': 'Male',
+            'blood_group': 'O+',
+            'religion': 'Islam',
+            'academic_year': '2023'
+    },
+    {
+        'name': 'asif ali',
+            'id': 3,
+            'university': 'Karakoram International University',
+            'department': 'BS Artificial Intelligence',
+            'age': 20,
+            'roll_no': '12456', 
+            'hobbies': ['Reading', 'Coding', 'Traveling'], 
+            'address': '12333 Main Street, City, Country',
+            'bio': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ',
+            'gender': 'Male',
+            'blood_group': 'O-',
+            'religion': 'Islam',
+            'academic_year': '2024'
+    },
+    {
+        'name': 'Aliya Raza',
+            'id': 4,
+            'university': 'Karakoram International University',
+            'department': 'BS Data Science',
+            'age': 23,
+            'roll_no': '123', 
+            'hobbies': ['Reading', 'Coding', 'Traveling'], 
+            'address': '123 Main Street, City, Country',
+            'bio': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ',
+            'gender': 'Female',
+            'blood_group': 'AB-',
+            'religion': 'Islam',
+            'academic_year': '2025'
+    },{
+        'name': 'ali Raza',
+            'id': 5,
+            'university': 'Karakoram International University',
+            'department': 'BS cyber security',
+            'age': 23,
+            'roll_no': '152123', 
+            'hobbies': ['Reading', 'Coding', 'Traveling'], 
+            'address': '12e343 Main Street, City, Country',
+            'bio': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ',
+            'gender': 'Male',
+            'blood_group': 'A-',
+            'religion': 'Islam',
+            'academic_year': '2023'
+    }
+      
+]
+def student_detail(request, student_id):
+
+    student = next(
+        (s for s in student_info if s['id'] == student_id),
+        None
+    )
+
+    if student is None:
+        return HttpResponse("Student not found")
+
+    return render(request, 'blog/student_detail.html', {
+        'student': student
+    })
+def student_list(request):
+    return render(request, 'blog/student_list.html', {
+        'students': student_info
+    })  
  
  
  

@@ -16,7 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from blog.view import  about, contact,student ,success
+from blog import view
+from blog.view import  about, contact,student ,success, student_list , student_detail
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -27,7 +28,13 @@ urlpatterns = [
 
     path('student/', student, name='student'),
     
-    path('success/', success, name='success')
+    path('success/', success, name='success'),
+     
+      path('student-list/', view.student_list, name='student_list'),
+
+    path('student-detail/<int:student_id>/',
+         view.student_detail,
+         name='student_detail'),
     
     # path('register/', register, name='register')
 ]
