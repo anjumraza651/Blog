@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     
+    <title>Student Information</title>
+
+    <style>
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f8;
+    padding: 40px 20px;
+    color: #263247;
+}
+
+/* Main section */
+section {
+    display: flex;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 25px;
+}
+
+/* Left and right cards */
+section > div {
+    flex: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Student profile */
+section > div:first-child {
+    text-align: center;
+}
+
+section img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #dbeafe;
+    margin-bottom: 20px;
+}
+
+h1, h2 {
+    color: #174ea6;
+    margin-bottom: 20px;
+}
+
+/* Information rows */
+p {
+    background: #f1f5ff;
+    padding: 13px;
+    margin: 12px 0;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+strong {
+    color: #174ea6;
+}
+
+/* Other information */
+body > div {
+    max-width: 1000px;
+    margin: 25px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+body > div h1 {
+    text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 650px) {
+    section {
+        flex-direction: column;
+    }
+
+    body {
+        padding: 20px 12px;
+    }
+}
+
+    </style>
+    
+</head>
+
+<body>
+<section>
+    <div>
+        <img src="{% static 'blog/images/student.jpg' %}" alt="Student Image" width="200" height="200">
+        <h2>{{ name }}</h2>
+        <p><strong>Class:</strong> {{ class }}</p>
+        <p><strong>Section:</strong> {{ section }}</p>
+    </div>
+    <div>
+        <h1>Student Information</h1>
+        <p><strong>roll no:</strong> {{ roll_no }}</p>
+        <p><strong>academic year:</strong> {{ academic_year }}</p>
+        <p><strong>religion:</strong> {{ religion }}</p>
+        <p><strong>blood group:</strong> {{ blood_group }}</p>
+        <p><strong>Hobbies:</strong> 
+    
+    {% for n in hobbies %}
+         {{ n }},
+    {% endfor %}
+        </p>
+        <br>
+        
+        </div>
+
+    </div>
+</section>
+ 
+  <div><h1>Other Information</h1></div>
+   <p>{{O_I}}</p>
+  </div>
+   <div>
+ <p>
+        
+        <table border="1" cellpadding="10" cellspacing="0">
+            <h1>Qualifications</h1>
+            <tr>
+                <th>Name</th>
+                <th>Board</th>
+                <th>Year</th>
+                <th>Total Marks</th>
+                <th>Obtained Marks</th>
+                <th>Percentage</th>
+            </tr>
+            {% for d in qualifications %}
+            <tr>
+                <td>{{ d.name }}</td>
+                <td>{{ d.board }}</td>
+                <td>{{ d.year }}</td>  
+                <td>{{ d.total_marks }}</td>
+                <td>{{ d.obtained_marks }}</td>
+                <td>{{ d.percentage }}</td>
+            </tr>
+            {% endfor %}
+         </p>
+   </div>
+</body>
+</html>

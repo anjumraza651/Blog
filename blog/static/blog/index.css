@@ -1,0 +1,88 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f8;
+    padding: 40px 20px;
+    color: #263247;
+}
+
+/* Main section */
+section {
+    display: flex;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 25px;
+}
+
+/* Left and right cards */
+section > div {
+    flex: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Student profile */
+section > div:first-child {
+    text-align: center;
+}
+
+section img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #dbeafe;
+    margin-bottom: 20px;
+}
+
+h1, h2 {
+    color: #174ea6;
+    margin-bottom: 20px;
+}
+
+/* Information rows */
+p {
+    background: #f1f5ff;
+    padding: 13px;
+    margin: 12px 0;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+strong {
+    color: #174ea6;
+}
+
+/* Other information */
+body > div {
+    max-width: 1000px;
+    margin: 25px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+body > div h1 {
+    text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 650px) {
+    section {
+        flex-direction: column;
+    }
+
+    body {
+        padding: 20px 12px;
+    }
+}
